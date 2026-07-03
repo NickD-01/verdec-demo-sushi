@@ -43,15 +43,22 @@ export function formatSlotLabel(slotDate: Date, spotsLeft: number, max: number):
   return `${date} ${time}`;
 }
 
+const DEMO_MODE = process.env.DEMO_MODE === "true";
+
 export async function getAvailablePickupSlots(
   settings: PickupSettings
 ): Promise<PickupSlot[]> {
   const now = new Date();
-  const todayOpen = parseTimeOnDate(now, settings.openTime);
-  const todayClose = parseTimeOnDate(now, settings.closeTime);
+
+  const effectiveOpen = DEMO_MODE ? "00:00" : settings.openTime;
+  const effectiveClose = DEMO_MODE ? "23:45" : settings.closeTime;
+  const effectiveLeadTime = DEMO_MODE ? 5 : settings.minLeadTimeMinutes;
+
+  const todayOpen = parseTimeOnDate(now, effectiveOpen);
+  const todayClose = parseTimeOnDate(now, effectiveClose);
 
   const earliest = roundUpToInterval(
-    new Date(now.getTime() + settings.minLeadTimeMinutes * 60 * 1000),
+    new Date(now.getTime() + effectiveLeadTime * 60 * 1000),
     settings.slotIntervalMinutes
   );
 
@@ -94,19 +101,21 @@ export async function validatePickupSlot(
     return { valid: false, error: "Ongeldige afhaaltijd" };
   }
 
-  const now = new Date();
-  const minTime = new Date(now.getTime() + settings.minLeadTimeMinutes * 60 * 1000);
-  if (slotDate < minTime) {
-    return {
-      valid: false,
-      error: `Kies een tijd van minstens ${settings.minLeadTimeMinutes} minuten vanaf nu`,
-    };
-  }
+  if (!DEMO_MODE) {
+    const now = new Date();
+    const minTime = new Date(now.getTime() + settings.minLeadTimeMinutes * 60 * 1000);
+    if (slotDate < minTime) {
+      return {
+        valid: false,
+        error: `Kies een tijd van minstens ${settings.minLeadTimeMinutes} minuten vanaf nu`,
+      };
+    }
 
-  const open = parseTimeOnDate(slotDate, settings.openTime);
-  const close = parseTimeOnDate(slotDate, settings.closeTime);
-  if (slotDate < open || slotDate >= close) {
-    return { valid: false, error: "Gekozen tijd valt buiten de openingsuren" };
+    const open = parseTimeOnDate(slotDate, settings.openTime);
+    const close = parseTimeOnDate(slotDate, settings.closeTime);
+    if (slotDate < open || slotDate >= close) {
+      return { valid: false, error: "Gekozen tijd valt buiten de openingsuren" };
+    }
   }
 
   const count = await prisma.order.count({
