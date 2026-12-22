@@ -27,14 +27,27 @@ export default async function HomePage() {
   return (
     <>
       <section className="bg-verdec-yellow text-verdec-black">
-        <div className="container mx-auto grid items-center gap-6 px-4 py-8 md:grid-cols-[1.3fr_1fr] md:gap-10 md:py-10">
+        <div className="relative h-56 w-full bg-verdec-black/10 md:h-80">
+          <Image
+              src={HERO_IMAGE}
+              alt={BRAND.heroAlt}
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover"
+            />
+        </div>
+        <div className="container mx-auto grid gap-6 px-4 py-10 md:grid-cols-2 md:items-end md:gap-16 md:py-12">
           <div>
             <p className="text-sm font-bold">{status.label}</p>
-            <h1 className="mt-2 text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-2 text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               {BRAND.heroTitle}
             </h1>
-            <p className="mt-3 max-w-md text-base leading-snug sm:text-lg">{BRAND.heroText}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          </div>
+          <div>
+            <p className="max-w-md text-base leading-snug sm:text-lg">{BRAND.heroText}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
                 href="/menu"
                 className="inline-flex h-12 items-center rounded-md bg-verdec-black px-8 text-base font-bold text-verdec-yellow transition-colors hover:bg-verdec-black/85"
@@ -48,18 +61,6 @@ export default async function HomePage() {
                 of bel {settings.phone}
               </a>
             </div>
-          </div>
-
-          <div className="relative hidden aspect-[4/3] w-full overflow-hidden rounded-md bg-verdec-black/10 md:block">
-            <Image
-              src={HERO_IMAGE}
-              alt={BRAND.heroAlt}
-              fill
-              priority
-              quality={90}
-              sizes="(max-width: 1024px) 45vw, 480px"
-              className="object-cover"
-            />
           </div>
         </div>
       </section>
