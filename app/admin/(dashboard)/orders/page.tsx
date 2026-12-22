@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye } from "lucide-react";
@@ -48,7 +49,7 @@ export default function AdminOrdersPage() {
 
   const fetchOrders = useCallback(() => {
     setLoading(true);
-    fetch("/api/orders")
+    fetch(apiUrl("/api/orders"))
       .then((r) => r.json())
       .then(setOrders)
       .catch(() => setOrders([]))
@@ -64,7 +65,7 @@ export default function AdminOrdersPage() {
   const advanceOrder = async (id: string, current: OrderStatus) => {
     const next = getNextStatus(current);
     if (!next) return;
-    const res = await fetch(`/api/orders/${id}`, {
+    const res = await fetch(apiUrl(`/api/orders/${id}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: next }),
@@ -92,7 +93,7 @@ export default function AdminOrdersPage() {
           <h1 className="text-2xl font-bold sm:text-3xl">Bestellingen</h1>
           <p className="text-sm text-muted-foreground">
             Grote knoppen om snel af te handelen.{" "}
-            <Link href="/admin/kitchen" className="text-verdec-yellow hover:underline">
+            <Link href="/admin/kitchen" className="text-foreground hover:underline">
               Keukenweergave →
             </Link>
           </p>
@@ -135,7 +136,7 @@ export default function AdminOrdersPage() {
               <div key={order.id} className="rounded-xl border bg-card p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-mono text-sm font-bold text-verdec-yellow">
+                    <p className="font-mono text-sm font-bold text-foreground">
                       {order.orderNumber}
                     </p>
                     <p className="text-lg font-semibold">{order.customerName}</p>
@@ -178,7 +179,7 @@ export default function AdminOrdersPage() {
                       {actionLabel}
                     </Button>
                   )}
-                  <span className="ml-auto font-bold text-verdec-yellow">
+                  <span className="ml-auto font-bold text-foreground">
                     {formatPrice(order.total)}
                   </span>
                 </div>

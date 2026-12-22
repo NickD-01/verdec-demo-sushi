@@ -11,7 +11,7 @@ import { rateLimit } from "@/lib/rate-limit";
  */
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const limit = rateLimit(request, "order-pay", 20, 60_000);
   if (!limit.ok) {
@@ -29,7 +29,7 @@ export async function POST(
   }
 
   try {
-    const order = await prisma.order.findUnique({ where: { id: params.id } });
+    const order = await prisma.order.findUnique({ where: { id: (await params).id } });
     if (!order) {
       return NextResponse.json({ error: "Bestelling niet gevonden" }, { status: 404 });
     }
@@ -38,7 +38,7 @@ export async function POST(
     }
 
     const updated = await prisma.order.update({
-      where: { id: params.id },
+      where: { id: (await params).id },
       data: { paymentStatus: "PAID" },
     });
     return NextResponse.json(updated);

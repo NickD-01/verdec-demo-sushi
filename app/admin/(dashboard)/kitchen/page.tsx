@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Printer, RefreshCw } from "lucide-react";
@@ -17,7 +18,7 @@ export default function KitchenPage() {
   const [loading, setLoading] = useState(true);
 
   const fetchOrders = useCallback(() => {
-    fetch("/api/orders")
+    fetch(apiUrl("/api/orders"))
       .then((r) => r.json())
       .then((data) => {
         const list = Array.isArray(data) ? data : [];
@@ -40,7 +41,7 @@ export default function KitchenPage() {
   const advance = async (id: string, status: OrderStatus) => {
     const next = getNextStatus(status);
     if (!next) return;
-    const res = await fetch(`/api/orders/${id}`, {
+    const res = await fetch(apiUrl(`/api/orders/${id}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: next }),

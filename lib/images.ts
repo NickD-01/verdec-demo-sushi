@@ -1,5 +1,8 @@
 const u = (id: string) =>
-  `https://images.unsplash.com/${id}?w=800&q=80&auto=format&fit=crop`;
+  `https://images.unsplash.com/${id}?w=1200&q=90&auto=format&fit=crop`;
+
+export const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1600&q=90&auto=format&fit=crop";
 
 export const PLACEHOLDER_IMAGE = "/images/placeholder-food.svg";
 
@@ -15,7 +18,7 @@ export const FOOD_IMAGES = {
   salmonNigiri:    u("photo-1553621042-f6e147245754"),
   tunaNigiri:      u("photo-1574781330855-d0db8cc6a79c"),
   gyoza:           u("photo-1496116218417-1a781b1c416c"),
-  edamame:         u("photo-1618449840665-9f3a3e56d0a5"),
+  edamame:         u("photo-1649257171206-37625b1f3b2f"),
   misoSoep:        u("photo-1547592180-85f173990554"),
 
   // Sauzen

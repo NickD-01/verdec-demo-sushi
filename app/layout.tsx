@@ -1,33 +1,43 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { BRAND } from "@/lib/brand";
+import { getSettings } from "@/lib/settings";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Sushi Demo | Online bestellen",
-    template: "%s | Sushi Demo",
-  },
-  description: "Bestel online verse sushi, maki en Japanse specialiteiten — snel afhalen.",
-  keywords: ["sushi", "japans", "afhaal", "bestellen", "maki", "nigiri"],
-  openGraph: {
-    title: "Sushi Demo — Afhalen",
-    description: "Bestel online verse sushi en haal af.",
-    type: "website",
-  },
+const bodyFont = Zen_Kaku_Gothic_New({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-geist-sans" });
+const displayFont = Shippori_Mincho({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
+
+async function resolveName(): Promise<string> {
+  try {
+    return (await getSettings()).restaurantName;
+  } catch {
+    return BRAND.fallbackName;
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const name = await resolveName();
+  return {
+    title: { default: `${name} | Online afhalen`, template: `%s | ${name}` },
+    description: BRAND.metaDescription,
+    openGraph: {
+      title: `${name} | Online afhalen`,
+      description: BRAND.metaDescription,
+      type: "website",
+      locale: "nl_BE",
+    },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: BRAND.themeColor,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-sans">
+      <body className={`${bodyFont.variable} ${displayFont.variable} font-sans`}>
         <Providers>{children}</Providers>
       </body>
     </html>

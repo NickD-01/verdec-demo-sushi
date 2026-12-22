@@ -6,11 +6,11 @@ import { productSchema } from "@/lib/validations";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const product = await prisma.product.findUnique({
-      where: { id: params.id },
+      where: { id: (await params).id },
       include: {
         category: true,
         sauces: { include: { sauce: true } },
@@ -30,7 +30,7 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
@@ -53,16 +53,16 @@ export async function PATCH(
     }
 
     const product = await prisma.product.update({
-      where: { id: params.id },
+      where: { id: (await params).id },
       data: parsed.data,
     });
 
     if (sauceIds !== undefined && Array.isArray(sauceIds)) {
-      await prisma.productSauce.deleteMany({ where: { productId: params.id } });
+      await prisma.productSauce.deleteMany({ where: { productId: (await params).id } });
       if (sauceIds.length > 0) {
         await prisma.productSauce.createMany({
           data: sauceIds.map((sauceId: string) => ({
-            productId: params.id,
+            productId: product.id,
             sauceId,
           })),
         });
@@ -70,7 +70,7 @@ export async function PATCH(
     }
 
     const updated = await prisma.product.findUnique({
-      where: { id: params.id },
+      where: { id: (await params).id },
       include: {
         category: true,
         sauces: { include: { sauce: true } },
@@ -88,13 +88,13 @@ export async function PATCH(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
 
   try {
-    await prisma.product.delete({ where: { id: params.id } });
+    await prisma.product.delete({ where: { id: (await params).id } });
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });

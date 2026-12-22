@@ -1,5 +1,7 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
+import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, ShieldCheck, Smartphone } from "lucide-react";
@@ -34,7 +36,8 @@ function FakeQrCode() {
   );
 }
 
-export default function PaymentPage({ params }: { params: { id: string } }) {
+export default function PaymentPage() {
+  const params = useParams<{ id: string }>();
   const router = useRouter();
   const { toast } = useToast();
   const [order, setOrder] = useState<OrderInfo | null>(null);
@@ -59,7 +62,7 @@ export default function PaymentPage({ params }: { params: { id: string } }) {
     startedRef.current = true;
 
     (async () => {
-      const orderRes = await fetch(`/api/orders/${params.id}`).catch(() => null);
+      const orderRes = await fetch(apiUrl(`/api/orders/${params.id}`)).catch(() => null);
       const info: OrderInfo | null = orderRes?.ok ? await orderRes.json() : null;
       setOrder(info);
 
@@ -73,7 +76,7 @@ export default function PaymentPage({ params }: { params: { id: string } }) {
       }
 
       // Start de betaling. Bij echte Mollie-key → redirect naar de checkout.
-      const payRes = await fetch("/api/payments/create", {
+      const payRes = await fetch(apiUrl("/api/payments/create"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId: params.id }),
@@ -98,7 +101,7 @@ export default function PaymentPage({ params }: { params: { id: string } }) {
     if (!order) return;
     setPaying(true);
     try {
-      const res = await fetch(`/api/orders/${params.id}/pay`, { method: "POST" });
+      const res = await fetch(apiUrl(`/api/orders/${params.id}/pay`), { method: "POST" });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         toast({

@@ -4,51 +4,29 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter", system-ui, sans-serif;
-    --font-display: "Shippori Mincho", Georgia, serif;
-    /* Sushi: washi-papier achtergrond, vermiljoen primair, scherpe hoeken */
-    --background: 44 33% 95%;
-    --foreground: 170 28% 10%;
-    --card: 44 40% 98%;
-    --card-foreground: 170 28% 10%;
-    --popover: 44 40% 98%;
-    --popover-foreground: 170 28% 10%;
-    --primary: 9 72% 56%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 168 18% 92%;
-    --secondary-foreground: 170 28% 12%;
-    --muted: 44 20% 91%;
-    --muted-foreground: 170 12% 38%;
-    --accent: 9 60% 94%;
-    --accent-foreground: 170 28% 12%;
-    --destructive: 0 84% 60%;
+    --brand: 233 228 216;
+    --ink: 20 32 46;
+    --rule: 216 67 43;
+    --background: 45 22% 98%;
+    --foreground: 212 39% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 212 39% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 39% 13%;
+    --primary: 212 39% 13%;
+    --primary-foreground: 42 28% 88%;
+    --secondary: 42 30% 95%;
+    --secondary-foreground: 212 39% 13%;
+    --muted: 42 22% 95%;
+    --muted-foreground: 212 12% 38%;
+    --accent: 42 55% 88%;
+    --accent-foreground: 212 39% 13%;
+    --destructive: 4 76% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 168 14% 84%;
-    --input: 168 14% 84%;
-    --ring: 9 72% 56%;
-    --radius: 0.125rem;
-  }
-
-  .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 45 93% 53%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 45 93% 53%;
+    --border: 212 14% 85%;
+    --input: 212 14% 76%;
+    --ring: 212 39% 13%;
+    --radius: 0.5rem;
   }
 }
 
@@ -56,13 +34,31 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-synthesis-weight: none;
   }
 }
 
 @layer utilities {
   .pb-safe {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

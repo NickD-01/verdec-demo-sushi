@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useMemo, useState } from "react";
 import { Leaf, Pencil, Plus, Trash2, Droplets } from "lucide-react";
 import Image from "next/image";
@@ -173,7 +174,7 @@ export default function AdminSaucesPage() {
 
   const fetchSauces = () => {
     setLoading(true);
-    fetch("/api/sauces?all=true")
+    fetch(apiUrl("/api/sauces?all=true"))
       .then((r) => r.json())
       .then((data) => setSauces(Array.isArray(data) ? data : []))
       .catch(() => setSauces([]))
@@ -252,7 +253,7 @@ export default function AdminSaucesPage() {
   const handleDelete = async (id: string, kind: string) => {
     const label = kind === "SEASONING" ? "kruid" : "saus";
     if (!confirm(`Dit ${label} verwijderen?`)) return;
-    const res = await fetch(`/api/sauces/${id}`, { method: "DELETE" });
+    const res = await fetch(apiUrl(`/api/sauces/${id}`), { method: "DELETE" });
     if (res.ok) {
       toast({ title: "Verwijderd" });
       fetchSauces();

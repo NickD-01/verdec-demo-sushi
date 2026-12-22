@@ -1,14 +1,17 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/utils";
 import type { OrderWithItems } from "@/types";
 
-export default function PrintTicketPage({ params }: { params: { id: string } }) {
+export default function PrintTicketPage() {
+  const params = useParams<{ id: string }>();
   const [order, setOrder] = useState<OrderWithItems | null>(null);
 
   useEffect(() => {
-    fetch(`/api/orders/${params.id}`)
+    fetch(apiUrl(`/api/orders/${params.id}`))
       .then((r) => r.json())
       .then((data) => {
         if (data?.id) setOrder(data);

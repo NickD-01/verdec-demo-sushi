@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
@@ -59,9 +60,9 @@ export default function AdminMenuPage() {
   const fetchData = () => {
     setLoading(true);
     Promise.all([
-      fetch("/api/products"),
-      fetch("/api/categories"),
-      fetch("/api/sauces?all=true"),
+      fetch(apiUrl("/api/products")),
+      fetch(apiUrl("/api/categories")),
+      fetch(apiUrl("/api/sauces?all=true")),
     ])
       .then(([pRes, cRes, sRes]) =>
         Promise.all([pRes.json(), cRes.json(), sRes.json()])
@@ -98,7 +99,7 @@ export default function AdminMenuPage() {
       popular: product.popular,
       allowsSauceCustomization: product.allowsSauceCustomization,
     });
-    const res = await fetch(`/api/products/${product.id}`);
+    const res = await fetch(apiUrl(`/api/products/${product.id}`));
     const data = await res.json();
     setSelectedSauceIds(data.sauceIds ?? []);
     setDialogOpen(true);
@@ -145,7 +146,7 @@ export default function AdminMenuPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("Dit product verwijderen?")) return;
-    const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+    const res = await fetch(apiUrl(`/api/products/${id}`), { method: "DELETE" });
     if (res.ok) {
       toast({ title: "Product verwijderd" });
       fetchData();
@@ -155,7 +156,7 @@ export default function AdminMenuPage() {
   };
 
   const toggleAvailable = async (product: ProductWithCategory) => {
-    const res = await fetch(`/api/products/${product.id}`, {
+    const res = await fetch(apiUrl(`/api/products/${product.id}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ available: !product.available }),
@@ -206,7 +207,7 @@ export default function AdminMenuPage() {
                     <h3 className="font-semibold">{product.name}</h3>
                     <p className="text-xs text-muted-foreground">{product.category.name}</p>
                   </div>
-                  <p className="font-bold text-verdec-yellow">{formatPrice(product.price)}</p>
+                  <p className="font-bold text-foreground">{formatPrice(product.price)}</p>
                 </div>
                 <div className="mt-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">

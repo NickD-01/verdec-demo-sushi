@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, Clock, CreditCard, Home } from "lucide-react";
@@ -14,7 +15,7 @@ function SuccessContent() {
 
   useEffect(() => {
     if (!orderNumber) return;
-    fetch(`/api/orders/${orderNumber}?byNumber=true`)
+    fetch(apiUrl(`/api/orders/${orderNumber}?byNumber=true`))
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => setPaid(data?.paymentStatus === "PAID"))
       .catch(() => setPaid(false));
@@ -44,7 +45,7 @@ function SuccessContent() {
       <div className="mt-8 space-y-4 rounded-xl border p-6 text-left">
         <div>
           <p className="text-sm text-muted-foreground">Bestelnummer</p>
-          <p className="text-xl font-bold text-verdec-yellow">{orderNumber}</p>
+          <p className="text-xl font-bold text-foreground">{orderNumber}</p>
         </div>
         {pickupTime && (
           <div className="flex items-center gap-2">

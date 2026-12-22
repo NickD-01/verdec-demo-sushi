@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import {
@@ -186,7 +187,7 @@ function SaucesGridSection({
         <span>
           Sauzen <span className="font-normal text-muted-foreground">(optioneel)</span>
           {count > 0 && (
-            <span className="ml-1 text-verdec-yellow">· {count} gekozen</span>
+            <span className="ml-1 text-foreground">· {count} gekozen</span>
           )}
         </span>
         {open ? (
@@ -267,7 +268,7 @@ export function ExtrasPickerDialog({
       return;
     }
     setLoading(true);
-    fetch(`/api/sauces?productId=${product.id}`)
+    fetch(apiUrl(`/api/sauces?productId=${product.id}`))
       .then((r) => r.json())
       .then((data: ProductExtrasResponse | SauceOption[]) => {
         const seasoningList = Array.isArray(data)
@@ -385,7 +386,7 @@ export function ExtrasPickerDialog({
             )}
             <div className="mt-2 flex justify-between border-t pt-2 font-bold">
               <span>Totaal</span>
-              <span className="text-verdec-yellow">{formatPrice(breakdown.unitPrice)}</span>
+              <span className="text-foreground">{formatPrice(breakdown.unitPrice)}</span>
             </div>
           </div>
           <Button type="button" size="lg" className="w-full gap-2" onClick={handleConfirm}>
