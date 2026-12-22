@@ -6,7 +6,7 @@
     "go": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-dev.ps1",
     "postinstall": "prisma generate",
     "dev": "next dev",
-    "build": "prisma db push --accept-data-loss && tsx prisma/seed.ts && next build",
+    "build": "prisma db push && next build",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",
