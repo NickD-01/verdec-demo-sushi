@@ -1,16 +1,32 @@
 import { z } from "zod";
 
 export const checkoutSchema = z.object({
-  customerName: z.string().min(2, "Naam moet minstens 2 tekens zijn"),
+  customerName: z.string().min(2, "Naam moet minstens 2 tekens zijn").max(80),
   customerPhone: z
     .string()
     .min(8, "Voer een geldig telefoonnummer in")
+    .max(30)
     .regex(/^[+\d\s()-]+$/, "Ongeldig telefoonnummer"),
   pickupSlot: z.string().min(1, "Selecteer een afhaaltijd"),
   pickupTime: z.string().optional(),
-  notes: z.string().optional(),
+  notes: z.string().max(500, "Maximaal 500 tekens").optional(),
   paymentMethod: z.enum(["CASH", "ONLINE"]).default("CASH"),
 });
+
+const extrasSchema = z.array(z.string().max(80)).max(30).optional();
+
+export const orderItemsSchema = z
+  .array(
+    z.object({
+      productId: z.string().min(1),
+      quantity: z.number().int().min(1).max(50),
+      sauces: extrasSchema,
+      seasonings: extrasSchema,
+      unitPrice: z.number().nonnegative().optional(),
+    })
+  )
+  .min(1)
+  .max(50);
 
 export const loginSchema = z.object({
   email: z.string().email("Ongeldig e-mailadres"),

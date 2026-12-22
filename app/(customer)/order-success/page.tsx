@@ -39,7 +39,7 @@ function SuccessContent() {
       </div>
       <h1 className="text-3xl font-bold">Bestelling bevestigd!</h1>
       <p className="mt-2 text-muted-foreground">
-        Bedankt voor je bestelling. We bereiden je eten nu.
+        Bedankt voor uw bestelling. We maken alles klaar.
       </p>
 
       <div className="mt-8 space-y-4 rounded-xl border p-6 text-left">
@@ -68,7 +68,7 @@ function SuccessContent() {
       </div>
 
       <p className="mt-6 text-sm text-muted-foreground">
-        Toon je bestelnummer bij afhaling.
+        Toon uw bestelnummer bij afhaling.
       </p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">

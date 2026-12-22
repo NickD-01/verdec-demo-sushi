@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/api-auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { checkoutSchema } from "@/lib/validations";
+import { checkoutSchema, orderItemsSchema } from "@/lib/validations";
 import { generateOrderNumber } from "@/lib/utils";
 import {
   appendOptionsToDisplayName,
@@ -18,14 +18,6 @@ import {
   getPickupSettingsFromDb,
   validatePickupSlot,
 } from "@/lib/pickup-slots";
-
-type OrderLineInput = {
-  productId: string;
-  quantity: number;
-  sauces?: string[];
-  seasonings?: string[];
-  unitPrice?: number;
-};
 
 async function resolveLinePrice(
   productId: string,
@@ -107,10 +99,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { customer, items } = body as {
-      customer: unknown;
-      items: OrderLineInput[];
-    };
+    const { customer, items: rawItems } = body as { customer: unknown; items: unknown };
 
     const parsedCustomer = checkoutSchema.safeParse(customer);
     if (!parsedCustomer.success) {
@@ -120,9 +109,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!items?.length) {
-      return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
+    const parsedItems = orderItemsSchema.safeParse(rawItems);
+    if (!parsedItems.success) {
+      return NextResponse.json(
+        { error: "Uw winkelwagen klopt niet. Controleer de aantallen en probeer opnieuw." },
+        { status: 400 }
+      );
     }
+    const items = parsedItems.data;
 
     const pickupSettings = await getPickupSettingsFromDb();
     const slotCheck = await validatePickupSlot(
@@ -179,7 +173,7 @@ export async function POST(request: NextRequest) {
     if (unavailable.length > 0) {
       return NextResponse.json(
         {
-          error: `Niet meer beschikbaar: ${unavailable.join(", ")}. Verwijder uit je winkelwagen en probeer opnieuw.`,
+          error: `Niet meer beschikbaar: ${unavailable.join(", ")}. Verwijder dit uit uw winkelwagen en probeer opnieuw.`,
           unavailable,
         },
         { status: 400 }

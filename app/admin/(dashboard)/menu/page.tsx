@@ -1,9 +1,9 @@
 "use client";
 
+import { ProductImage } from "@/components/ui/product-image";
 import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -166,7 +166,7 @@ export default function AdminMenuPage() {
 
   return (
     <div>
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Menubeheer</h1>
           <p className="text-muted-foreground">Menu-items toevoegen, bewerken en beheren</p>
@@ -188,13 +188,7 @@ export default function AdminMenuPage() {
           {products.map((product) => (
             <div key={product.id} className="rounded-xl border bg-card overflow-hidden">
               <div className="relative h-36">
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                  sizes="300px"
-                />
+                <ProductImage src={product.imageUrl} alt={product.name} sizes="300px" />
                 {!product.available && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/60 text-sm font-bold text-white">
                     Niet beschikbaar

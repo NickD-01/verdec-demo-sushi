@@ -53,13 +53,13 @@ export default function AdminSettingsPage() {
     <div className="max-w-2xl space-y-6 pb-8">
       <div>
         <h1 className="text-2xl font-bold sm:text-3xl">Instellingen</h1>
-        <p className="mt-1 text-muted-foreground">Restaurantinfo & bestelcapaciteit</p>
+        <p className="mt-1 text-muted-foreground">Gegevens van uw zaak en bestelcapaciteit</p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Restaurant</CardTitle>
+            <CardTitle>Uw zaak</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -110,10 +110,10 @@ export default function AdminSettingsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Pickup capacity</CardTitle>
+            <CardTitle>Afhaalmomenten</CardTitle>
             <CardDescription>
-              Customers choose a time slot. Full slots are hidden. Minimum wait before first
-              available slot.
+              Klanten kiezen een afhaalmoment. Volle momenten worden niet meer getoond. De wachttijd
+              bepaalt hoe snel iemand ten vroegste kan afhalen.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -131,7 +131,7 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Slot every (minutes)</Label>
+              <Label>Een moment om de (minuten)</Label>
               <Input
                 type="number"
                 min={5}
@@ -144,7 +144,7 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Max. bestellingen per slot</Label>
+              <Label>Max. bestellingen per moment</Label>
               <Input
                 type="number"
                 min={1}
@@ -157,7 +157,7 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Opens (HH:MM)</Label>
+              <Label>Opent (UU:MM)</Label>
               <Input
                 value={settings?.openTime ?? "11:00"}
                 onChange={(e) =>

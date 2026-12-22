@@ -120,7 +120,7 @@ export function AdminSidebar() {
           <aside className="absolute left-0 top-0 flex h-full w-[min(280px,85vw)] flex-col bg-card shadow-xl">
             <div className="flex h-14 shrink-0 items-center justify-between border-b px-4">
               <span className="font-bold">Navigatie</span>
-              <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>
+              <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} aria-label="Menu sluiten">
                 <X className="h-5 w-5" />
               </Button>
             </div>

@@ -1,9 +1,10 @@
 "use client";
 
+import { ProductImage } from "@/components/ui/product-image";
+import { formatPrice } from "@/lib/utils";
 import { apiUrl } from "@/lib/base-path";
 import { useEffect, useMemo, useState } from "react";
 import { Leaf, Pencil, Plus, Trash2, Droplets } from "lucide-react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,13 +47,7 @@ function ExtraRow({
     <div className="flex items-center gap-3 rounded-lg border bg-background p-3">
       {variant === "SAUCE" ? (
         <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">
-          <Image
-            src={item.imageUrl}
-            alt={item.name}
-            fill
-            className="object-cover"
-            unoptimized={item.imageUrl.startsWith("/")}
-          />
+          <ProductImage src={item.imageUrl} alt={item.name} sizes="44px" />
         </div>
       ) : (
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -62,7 +57,7 @@ function ExtraRow({
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{item.name}</p>
         <p className="text-xs text-muted-foreground">
-          {item.available ? "Zichtbaar" : "Verborgen"} · +€{item.extraPrice.toFixed(2)} · #
+          {item.available ? "Zichtbaar" : "Verborgen"} · +{formatPrice(item.extraPrice)} · #
           {item.sortOrder}
         </p>
       </div>

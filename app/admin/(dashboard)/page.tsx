@@ -50,7 +50,7 @@ export default function AdminOverviewPage() {
   return (
     <div>
       <h1 className="mb-2 text-3xl font-bold">Overzicht</h1>
-      <p className="mb-8 text-muted-foreground">Welkom terug! Zo staat je restaurant er vandaag voor.</p>
+      <p className="mb-8 text-muted-foreground">Zo staat uw zaak er vandaag voor.</p>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (

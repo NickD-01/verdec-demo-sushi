@@ -49,8 +49,8 @@ export default function AdminLoginPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-verdec-yellow text-verdec-black">
             <UtensilsCrossed className="h-7 w-7" />
           </div>
-          <CardTitle className="text-2xl">Restaurant Admin</CardTitle>
-          <CardDescription>Log in om je restaurant te beheren</CardDescription>
+          <CardTitle className="text-2xl">Beheer van uw zaak</CardTitle>
+          <CardDescription>Log in om uw zaak te beheren</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

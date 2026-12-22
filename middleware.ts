@@ -1,22 +1,17 @@
-import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { getToken } from "next-auth/jwt";
+import { NextRequest, NextResponse } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
-    return NextResponse.next();
-  },
-  {
-    callbacks: {
-      authorized: ({ token, req }) => {
-        const path = req.nextUrl.pathname;
-        if (path === "/admin/login") return true;
-        if (path.startsWith("/admin")) return !!token;
-        return true;
-      },
-    },
-  }
-);
+export default async function middleware(req: NextRequest) {
+  if (req.nextUrl.pathname === "/admin/login") return NextResponse.next();
+  if (await getToken({ req })) return NextResponse.next();
+
+  // nextUrl.clone() behoudt het basePath (/demo/<naam>); withAuth deed dat niet.
+  const url = req.nextUrl.clone();
+  url.pathname = "/admin/login";
+  url.search = "";
+  return NextResponse.redirect(url);
+}
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*"],
 };

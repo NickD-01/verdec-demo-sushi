@@ -108,7 +108,7 @@ function SeasoningsCheckboxSection({
       >
         <span>
           Kruiden{" "}
-          <span className="font-normal text-muted-foreground">(kies wat je wilt)</span>
+          <span className="font-normal text-muted-foreground">(kies wat u wilt)</span>
         </span>
         {open ? (
           <ChevronUp className="h-4 w-4 shrink-0" />

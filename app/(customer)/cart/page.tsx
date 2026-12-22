@@ -132,7 +132,7 @@ export default function CartPage() {
       <div className="container mx-auto max-w-lg px-4 py-12 sm:py-16">
         <EmptyState
           icon={ShoppingBag}
-          title="Je winkelwagen is leeg"
+          title="Uw winkelwagen is leeg"
           description={BRAND.cartEmpty}
           action={
             <Link href="/menu">
@@ -146,7 +146,7 @@ export default function CartPage() {
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-6 sm:py-8">
-      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">Je winkelwagen</h1>
+      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">Uw winkelwagen</h1>
 
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
         <div className="space-y-3 lg:sticky lg:top-20">
@@ -168,7 +168,7 @@ export default function CartPage() {
                     size="icon"
                     className="h-8 w-8 shrink-0 text-destructive"
                     onClick={() => removeItem(item.lineId)}
-                    aria-label="Verwijderen"
+                    aria-label={`${item.name} verwijderen`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -183,6 +183,7 @@ export default function CartPage() {
                       size="icon"
                       className="h-8 w-8"
                       onClick={() => updateQuantity(item.lineId, item.quantity - 1)}
+                      aria-label={`Eén minder van ${item.name}`}
                     >
                       <Minus className="h-3 w-3" />
                     </Button>
@@ -192,6 +193,8 @@ export default function CartPage() {
                       size="icon"
                       className="h-8 w-8"
                       onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
+                      disabled={item.quantity >= 50}
+                      aria-label={`Eén meer van ${item.name}`}
                     >
                       <Plus className="h-3 w-3" />
                     </Button>
@@ -219,9 +222,11 @@ export default function CartPage() {
           <Separator />
 
           <div className="space-y-2">
-            <Label htmlFor="customerName">Je naam *</Label>
+            <Label htmlFor="customerName">Uw naam *</Label>
             <Input
               id="customerName"
+              autoComplete="name"
+              maxLength={80}
               value={form.customerName}
               onChange={(e) => setForm({ ...form, customerName: e.target.value })}
               placeholder="Jan Janssen"
@@ -237,6 +242,8 @@ export default function CartPage() {
             <Input
               id="customerPhone"
               type="tel"
+              autoComplete="tel"
+              maxLength={30}
               value={form.customerPhone}
               onChange={(e) => setForm({ ...form, customerPhone: e.target.value })}
               placeholder="+32 470 00 00 00"
@@ -278,6 +285,7 @@ export default function CartPage() {
                     key={slot.value}
                     type="button"
                     disabled={!slot.available}
+                    aria-pressed={form.pickupSlot === slot.value}
                     onClick={() => setForm({ ...form, pickupSlot: slot.value })}
                     className={cn(
                       "rounded-lg border px-3 py-2.5 text-left text-sm transition-colors",
@@ -306,6 +314,7 @@ export default function CartPage() {
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               placeholder="Allergieën, extra wensen..."
               rows={3}
+              maxLength={500}
             />
           </div>
 
@@ -322,6 +331,7 @@ export default function CartPage() {
                   key={opt.value}
                   type="button"
                   onClick={() => setForm({ ...form, paymentMethod: opt.value })}
+                  aria-pressed={form.paymentMethod === opt.value}
                   className={cn(
                     "rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
                     form.paymentMethod === opt.value
