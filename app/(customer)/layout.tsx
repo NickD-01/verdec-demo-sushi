@@ -21,6 +21,7 @@ export default async function CustomerLayout({
         restaurantName={settings.restaurantName}
         address={settings.address}
         phone={settings.phone}
+        openingHours={settings.openingHours}
       />
     </div>
   );

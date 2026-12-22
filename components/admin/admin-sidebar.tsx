@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { apiUrl } from "@/lib/base-path";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
@@ -77,7 +78,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         <Button
           variant="ghost"
           className="h-11 w-full justify-start gap-3 text-muted-foreground"
-          onClick={() => signOut({ callbackUrl: "/admin/login" })}
+          onClick={() => signOut({ callbackUrl: apiUrl("/admin/login") })}
         >
           <LogOut className="h-4 w-4" />
           Uitloggen

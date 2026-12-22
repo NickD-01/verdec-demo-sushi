@@ -87,8 +87,8 @@ async function main() {
   });
   await prisma.settings.upsert({
     where: { id: "default" },
-    update:  { restaurantName: "Sushi Demo", phone: "0499 00 00 00", address: "Voorbeeldstraat 1, 1000 Brussel", openingHours: "Di-zo: 12:00 - 21:00", tagline: "Authentieke Japanse sushi, vers bereid", minLeadTimeMinutes: 20, slotIntervalMinutes: 15, maxOrdersPerSlot: 8, openTime: "12:00", closeTime: "21:00" },
-    create: { id: "default", restaurantName: "Sushi Demo", phone: "0499 00 00 00", address: "Voorbeeldstraat 1, 1000 Brussel", openingHours: "Di-zo: 12:00 - 21:00", tagline: "Authentieke Japanse sushi, vers bereid", minLeadTimeMinutes: 20, slotIntervalMinutes: 15, maxOrdersPerSlot: 8, openTime: "12:00", closeTime: "21:00" },
+    update:  { restaurantName: "Sushi Kaze", phone: "0499 00 00 00", address: "Voorbeeldstraat 1, 1000 Brussel", openingHours: "Di-zo: 12:00 - 21:00", tagline: "Authentieke Japanse sushi, vers bereid", minLeadTimeMinutes: 20, slotIntervalMinutes: 15, maxOrdersPerSlot: 8, openTime: "12:00", closeTime: "21:00" },
+    create: { id: "default", restaurantName: "Sushi Kaze", phone: "0499 00 00 00", address: "Voorbeeldstraat 1, 1000 Brussel", openingHours: "Di-zo: 12:00 - 21:00", tagline: "Authentieke Japanse sushi, vers bereid", minLeadTimeMinutes: 20, slotIntervalMinutes: 15, maxOrdersPerSlot: 8, openTime: "12:00", closeTime: "21:00" },
   });
   for (const cat of categories) {
     await prisma.category.upsert({ where: { slug: cat.slug }, update: { name: cat.name, sortOrder: cat.sortOrder }, create: cat });
@@ -102,7 +102,7 @@ async function main() {
   for (const product of products) {
     const categoryId = slugToId[product.categorySlug];
     if (!categoryId) continue;
-    const data = { name: product.name, description: product.description, price: product.price, imageUrl: product.imageUrl, popular: product.popular, available: true, allowsSauceCustomization: product.allowsSauceCustomization, categoryId };
+    const data = { sortOrder: products.indexOf(product), name: product.name, description: product.description, price: product.price, imageUrl: product.imageUrl, popular: product.popular, available: true, allowsSauceCustomization: product.allowsSauceCustomization, categoryId };
     const existing = await prisma.product.findFirst({ where: { name: product.name, categoryId } });
     const record = existing ? await prisma.product.update({ where: { id: existing.id }, data }) : await prisma.product.create({ data });
     productMap[product.name] = { id: record.id, price: record.price, name: record.name };

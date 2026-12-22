@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Euro, Package, ShoppingBag, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +13,7 @@ export default function AdminOverviewPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/dashboard/stats")
+    fetch(apiUrl("/api/dashboard/stats"))
       .then((r) => r.json())
       .then(setStats)
       .catch(() => setStats(null))
@@ -58,7 +59,7 @@ export default function AdminOverviewPage() {
               <CardTitle className="text-sm font-medium text-muted-foreground">
                 {card.title}
               </CardTitle>
-              <card.icon className="h-4 w-4 text-verdec-yellow" />
+              <card.icon className="h-4 w-4 text-foreground" />
             </CardHeader>
             <CardContent>
               {loading ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import {
   Bar,
@@ -22,7 +23,7 @@ export default function AdminAnalyticsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/analytics")
+    fetch(apiUrl("/api/analytics"))
       .then((r) => r.json())
       .then(setData)
       .catch(() => setData(null))

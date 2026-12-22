@@ -10,7 +10,10 @@ const securityHeaders = [
   },
 ];
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
 const nextConfig = {
+  basePath,
   poweredByHeader: false,
   images: {
     dangerouslyAllowSVG: true,

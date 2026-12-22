@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +17,7 @@ export default function AdminSettingsPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    fetch("/api/settings")
+    fetch(apiUrl("/api/settings"))
       .then((r) => r.json())
       .then(setSettings)
       .catch(() => setSettings(null))
@@ -28,7 +29,7 @@ export default function AdminSettingsPage() {
     if (!settings) return;
     setSaving(true);
 
-    const res = await fetch("/api/settings", {
+    const res = await fetch(apiUrl("/api/settings"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),

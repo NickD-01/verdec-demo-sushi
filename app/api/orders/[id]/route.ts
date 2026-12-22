@@ -7,14 +7,14 @@ import { ORDER_STATUSES } from "@/lib/order-status";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { searchParams } = new URL(request.url);
     const byNumber = searchParams.get("byNumber") === "true";
 
     const order = await prisma.order.findFirst({
-      where: byNumber ? { orderNumber: params.id } : { id: params.id },
+      where: byNumber ? { orderNumber: (await params).id } : { id: (await params).id },
       include: { items: { include: { product: true } } },
     });
 
@@ -50,7 +50,7 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
@@ -64,7 +64,7 @@ export async function PATCH(
     }
 
     const order = await prisma.order.update({
-      where: { id: params.id },
+      where: { id: (await params).id },
       data: { ...(status && { status }) },
       include: { items: { include: { product: true } } },
     });
@@ -77,13 +77,13 @@ export async function PATCH(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
 
   try {
-    await prisma.order.delete({ where: { id: params.id } });
+    await prisma.order.delete({ where: { id: (await params).id } });
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete order" }, { status: 500 });

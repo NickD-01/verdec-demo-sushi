@@ -16,7 +16,7 @@ const sauceUpdateSchema = z.object({
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
@@ -29,7 +29,7 @@ export async function PATCH(
     }
 
     const sauce = await prisma.sauce.update({
-      where: { id: params.id },
+      where: { id: (await params).id },
       data: parsed.data,
     });
     return NextResponse.json(sauce);
@@ -40,13 +40,13 @@ export async function PATCH(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { error } = await requireAuth();
   if (error) return error;
 
   try {
-    await prisma.sauce.delete({ where: { id: params.id } });
+    await prisma.sauce.delete({ where: { id: (await params).id } });
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete sauce" }, { status: 500 });

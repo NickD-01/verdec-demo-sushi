@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import { apiUrl } from "@/lib/base-path";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,6 +14,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ProductImage } from "@/components/ui/product-image";
 import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
+import { BRAND } from "@/lib/brand";
 import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import type { PickupSlot } from "@/lib/pickup-slots";
@@ -36,7 +38,7 @@ export default function CartPage() {
 
   const loadSlots = () => {
     setSlotsLoading(true);
-    fetch("/api/pickup-slots")
+    fetch(apiUrl("/api/pickup-slots"))
       .then((r) => r.json())
       .then((data) => {
         setSlots(data.slots ?? []);
@@ -62,7 +64,7 @@ export default function CartPage() {
     const selectedSlot = slots.find((s) => s.value === form.pickupSlot);
 
     try {
-      const res = await fetch("/api/orders", {
+      const res = await fetch(apiUrl("/api/orders"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -131,7 +133,7 @@ export default function CartPage() {
         <EmptyState
           icon={ShoppingBag}
           title="Je winkelwagen is leeg"
-          description="Bekijk ons menu en voeg verse sushi en Japanse gerechten toe!"
+          description={BRAND.cartEmpty}
           action={
             <Link href="/menu">
               <Button size="lg">Menu bekijken</Button>
@@ -171,7 +173,7 @@ export default function CartPage() {
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <p className="text-sm font-medium text-verdec-yellow">
+                <p className="text-sm font-medium text-foreground">
                   {formatPrice(item.price)} per stuk
                 </p>
                 <div className="flex items-center justify-between gap-2">
@@ -204,7 +206,7 @@ export default function CartPage() {
 
           <div className="flex items-center justify-between rounded-xl bg-muted px-4 py-3">
             <span className="font-semibold">Totaal</span>
-            <span className="text-xl font-bold text-verdec-yellow">{formatPrice(total)}</span>
+            <span className="text-xl font-bold text-foreground">{formatPrice(total)}</span>
           </div>
         </div>
 
@@ -261,7 +263,7 @@ export default function CartPage() {
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Minimaal {minLead} min bereiding. Drukke tijden raken vol â€” kies een beschikbaar moment.
+              Minimaal {minLead} min bereiding. Drukke tijden raken vol — kies een beschikbaar moment.
             </p>
             {slotsLoading ? (
               <p className="text-sm text-muted-foreground">Tijden laden...</p>
@@ -302,7 +304,7 @@ export default function CartPage() {
               id="notes"
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              placeholder="AllergieÃ«n, extra wensen..."
+              placeholder="Allergieën, extra wensen..."
               rows={3}
             />
           </div>
@@ -346,8 +348,8 @@ export default function CartPage() {
             {loading
               ? "Bestelling plaatsen..."
               : form.paymentMethod === "ONLINE"
-                ? `Naar betaling â€” ${formatPrice(total)}`
-                : `Bestellen â€” ${formatPrice(total)}`}
+                ? `Naar betaling — ${formatPrice(total)}`
+                : `Bestellen — ${formatPrice(total)}`}
           </Button>
         </form>
       </div>
@@ -362,8 +364,8 @@ export default function CartPage() {
           {loading
             ? "Bestelling plaatsen..."
             : form.paymentMethod === "ONLINE"
-              ? `Naar betaling â€” ${formatPrice(total)}`
-              : `Afrekenen â€” ${formatPrice(total)}`}
+              ? `Naar betaling — ${formatPrice(total)}`
+              : `Afrekenen — ${formatPrice(total)}`}
         </Button>
       </div>
 

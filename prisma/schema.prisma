@@ -52,6 +52,7 @@ model Product {
   available                Boolean        @default(true)
   popular                  Boolean        @default(false)
   allowsSauceCustomization Boolean        @default(false)
+  sortOrder                Int            @default(0)
   categoryId               String
   category                 Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   sauces                   ProductSauce[]
